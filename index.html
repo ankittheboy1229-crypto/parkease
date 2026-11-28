@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkEase | City Parking Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MAIN SITE -->
+<div id="mainPage">
+  <header>
+    <h1>ParkEase</h1>
+    <nav>
+      <a href="#find">Find Parking</a>
+      <a href="#calc">Fee Calculator</a>
+      <a href="#exit">Exit Password</a>
+      <a href="#map">Map</a>
+      <a href="#mine">My Vehicle</a>
+      <a href="#saved">Saved</a>
+    </nav>
+  </header>
+
+  <section id="find">
+    <h2>Find parking</h2>
+    <p>All lots and rates are sample data for demonstration only.</p>
+    <div class="box">
+      <label for="search">Search by name</label>
+      <input type="text" id="search" onkeyup="showLots()">
+      <label for="locality">Locality</label>
+      <select id="locality" onchange="showLots()"></select>
+      <label for="vehicle">Vehicle type</label>
+      <select id="vehicle" onchange="showLots()">
+        <option value="all">All vehicles</option>
+        <option value="two">Two-wheeler</option>
+        <option value="four">Four-wheeler</option>
+      </select>
+    </div>
+    <div id="lotList"></div>
+  </section>
+
+  <section id="calc">
+    <h2>Parking fee calculator</h2>
+    <div class="box">
+      <label for="calcLot">Parking lot</label>
+      <select id="calcLot"></select>
+      <label for="calcType">Vehicle type</label>
+      <select id="calcType">
+        <option value="two">Two-wheeler</option>
+        <option value="four">Four-wheeler</option>
+      </select>
+      <label for="calcHours">Hours</label>
+      <input type="number" id="calcHours" placeholder="e.g. 2">
+      <button onclick="calculateFee()">Calculate</button>
+      <p class="error" id="calcError"></p>
+      <div id="calcResult"></div>
+    </div>
+  </section>
+
+  <section id="exit">
+    <h2>Exit password</h2>
+    <div class="box" id="passBox">Calculate a fee and press Pay to get your password.</div>
+    <div class="box">
+      <label for="exitCode">Enter exit password</label>
+      <input type="text" id="exitCode" placeholder="PE-XXXX">
+      <button class="cta" onclick="checkExit()">Verify and open gate</button>
+      <p id="exitMsg"></p>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2>Parking map</h2>
+    <div class="box">
+      <label for="mapLot">Choose a parking lot</label>
+      <select id="mapLot" onchange="showOnMap(this.value)"></select>
+      <p id="mapName"></p>
+      <iframe id="mapFrame"></iframe>
+      <p><a id="mapLink" href="#" target="_blank">Open this map in Google Maps</a></p>
+      <button onclick="directions(document.getElementById('mapLot').value)">Get directions</button>
+      <p>Lot positions on the map are sample positions.</p>
+    </div>
+  </section>
+
+  <section id="mine">
+    <h2>My vehicle</h2>
+    <div class="box reservedBox">
+      <p id="parkedInfo">No parked vehicle saved yet.</p>
+      <button onclick="clearParked()">Clear parked vehicle</button>
+    </div>
+    <div id="mapArea"></div>
+  </section>
+
+  <section id="saved">
+    <h2>Saved parking</h2>
+    <div id="savedList"></div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
